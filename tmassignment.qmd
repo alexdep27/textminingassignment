@@ -28,3 +28,29 @@ original_books <- austen_books() |>
 tidy_books <- original_books |>
   unnest_tokens(word, text)
 ```
+
+```{r}
+nrc_joy <- get_sentiments("nrc") |>
+  filter(sentiment == "joy")
+```
+
+```{r}
+emma_joy <- tidy_books |>
+  filter(book == "Emma") |>
+  inner_join(nrc_joy, by = "word") |>
+  count(word, sort = TRUE)
+```
+
+```{r}
+emma_joy |>
+  filter(n > 50) |>
+  ggplot(aes(x = reorder(word, n), y = n)) +
+  geom_col() +
+  coord_flip()
+```
+
+```{r}
+emma_joy |>
+  filter(n > 50) |>
+  with(wordcloud(word, n, max.words = 100))
+```
