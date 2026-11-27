@@ -1,0 +1,29 @@
+---
+title: "Text Mining Assignment"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(tidytext)
+library(janeaustenr)
+library(textdata)
+library(wordcloud)
+```
+
+```{r}
+original_books <- austen_books() |>
+  group_by(book) |>
+  mutate(
+    linenumber = row_number(),
+    chapter = cumsum(str_detect(text,
+                                regex("^chapter [\\divxlc]",
+                                      ignore_case = TRUE)))
+  ) |>
+  ungroup()
+```
+
+```{r}
+
+```
