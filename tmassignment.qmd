@@ -54,3 +54,29 @@ emma_joy |>
   filter(n > 50) |>
   with(wordcloud(word, n, max.words = 100))
 ```
+
+```{r}
+afinn <- get_sentiments("afinn") |>
+  filter(value >= 1)
+```
+
+```{r}
+emma_afinn <- tidy_books |>
+  filter(book == "Emma") |>
+  inner_join(afinn, by = "word") |>
+  count(word, sort = TRUE)
+```
+
+```{r}
+emma_afinn |>
+  filter(n > 50) |>
+  ggplot(aes(x = reorder(word, n), y = n)) +
+  geom_col() +
+  coord_flip()
+```
+
+```{r}
+emma_afinn |>
+  filter(n > 50) |>
+  with(wordcloud(word, n, max.words = 100))
+```
